@@ -58,6 +58,14 @@ Test tidak membutuhkan API key karena memakai fake repository.
 └── integration_test/ (Minggu 12)
 ```
 
+## Catatan struktur
+
+Setiap folder Minggu 8–12 adalah **salinan project utuh** agar dapat dibuka dan
+dijalankan mandiri. Konsekuensinya diff Git antar minggu besar (scaffolding
+platform ikut tersalin), sedangkan perubahan logis tiap minggu jauh lebih kecil.
+Yang dijaga adalah satu tujuan per commit, pesan konvensional, dan dokumentasi
+di setiap folder.
+
 ## Catatan lingkungan
 
 Tidak tersedia emulator Android maupun Visual Studio C++ di mesin praktikum,

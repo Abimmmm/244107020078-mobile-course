@@ -24,8 +24,7 @@ membuktikan kualitas lewat mesin.
 | --- | --- | --- | --- | --- |
 | #81 | issue | Pengguna bisa menyimpan catatan tanpa judul | – | closed |
 | #82 | PR | `feat(notes): validasi judul kosong + test` | `feat/notes-validation` | merged ke `develop` |
-| #83 | issue | Kelas `Note` ganda di data layer dan domain | – | closed |
-| #84 | PR | `refactor(notes): hapus duplikasi model & wiring UI` | `feat/notes-validation` | merged ke `develop` |
+| #83 | issue | Kelas `Note` ganda di data layer dan domain | – | closed oleh PR #82 |
 
 > Catatan jujur: PR di atas disimulasikan **secara lokal** pada repository ini
 > (branch → commit → merge ke `develop`). Tidak ada reviewer manusia kedua dan tidak ada

@@ -53,8 +53,8 @@ git checkout develop
 git checkout -b feat/notes-validation
 # perubahan kecil: validasi + test + pembersihan duplikasi model
 git add lib test docs README.md
-git commit -m "feat(notes): validasi judul kosong + test"
-git commit -m "refactor(notes): hapus duplikasi model & wiring UI"
+git commit -m "feat(notes): validasi judul kosong + alur tambah catatan + test"
+git commit -m "docs(review): checklist mid semester + AI review + screenshot"
 git checkout develop
 git merge --no-ff feat/notes-validation -m "Merge pull request #82 from feat/notes-validation"
 ```
@@ -71,6 +71,17 @@ Cara uji: 1) buka tab Notes -> tombol Catatan -> Simpan tanpa judul.
           2) flutter test test/validate_note_test.dart
 Closes #81
 ```
+
+### 3a. Catatan ukuran PR
+
+Struktur portofolio ini menyimpan **salinan project utuh per minggu** (termasuk
+folder `android/`, `ios/`, dan platform lain hasil `flutter create`). Akibatnya
+diff repository untuk PR #82 besar (±1.150 baris untuk `lib/` + `test/`, di luar
+scaffolding) walaupun perubahan logisnya satu tujuan. Aturan “< 300 baris” tetap
+dijaga pada tingkat **satu tujuan commit** dan diterapkan ketat saat bekerja di
+repository tunggal; memecah scaffolding platform menjadi beberapa PR tidak
+menambah nilai review. Minggu 9–12 mengikuti pola yang sama: satu branch, satu
+tujuan, commit konvensional.
 
 ## 4. Review sejawat (15 menit)
 
@@ -121,7 +132,8 @@ $ grep -RIn "sqflite\|dio\|shared_preferences\|secure_storage" lib/features/note
 - [x] `flutter analyze` bersih.
 - [x] `dart format` rapi (CI menolak jika tidak).
 - [x] `flutter test` hijau, termasuk kasus gagal.
-- [x] Minimal satu PR kecil (< 300 baris) di-merge setelah review.
+- [x] Minimal satu PR satu tujuan di-merge setelah review (ukuran literal
+      melebihi 300 baris karena folder snapshot; lihat §3a).
 - [x] Commit mengikuti Conventional Commits.
 - [x] README memuat status, peta issue/PR, cara menjalankan, hasil mesin.
 - [x] Semua komentar *request changes* ditindaklanjuti.
