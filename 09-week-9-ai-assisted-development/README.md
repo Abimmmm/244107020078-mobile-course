@@ -48,6 +48,13 @@ Output: kode + 3 test case + cara uji
 Konteks yang ditempel: `note_provider.dart`, `note_page.dart`, entity `Note`,
 dan struktur folder. Tidak ada token/secret yang dikirim.
 
+## Hasil yang dicapai
+
+- Pencarian judul berjalan case-insensitive, trim, dan memiliki empty state.
+- Filter dipindahkan dari widget ke use case domain `SearchNotes`.
+- 9 test baru (6 unit + 3 provider); total 17 test lulus.
+- `flutter analyze` dan `dart format` bersih.
+
 ## Hasil mesin
 
 ```text

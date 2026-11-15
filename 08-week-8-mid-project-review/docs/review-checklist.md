@@ -69,6 +69,8 @@ Solusi : use case AddNote memvalidasi & memangkas judul di domain,
          dialog menampilkan pesan error, test unit menutup kasus kosong.
 Cara uji: 1) buka tab Notes -> tombol Catatan -> Simpan tanpa judul.
           2) flutter test test/validate_note_test.dart
+Screenshot: screenshots/03-notes-list.png,
+            screenshots/02-add-note-validation.png
 Closes #81
 ```
 

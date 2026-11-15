@@ -14,6 +14,21 @@ Karena `flutter run --profile` tidak dapat dijalankan tanpa perangkat, laporan i
 tidak mengklaim angka frame time dari DevTools. Yang dilaporkan adalah metrik
 yang benar-benar diukur oleh test dan dapat direproduksi.
 
+### 1.1 Flame Chart before/after
+
+**Tidak tersedia di environment ini.** Tidak ada file
+`screenshots/before-profile.png` atau `screenshots/after-profile.png` karena
+Flame Chart hanya dapat direkam dari aplikasi `--profile` di perangkat/emulator.
+File tersebut tidak dibuat palsu. Bukti pengganti yang benar-benar diukur ada di
+§2 (baseline) dan §5 (sesudah). Saat perangkat tersedia, rekam dengan:
+
+```bash
+flutter run --profile
+# DevTools -> Performance -> Record
+# skenario: buka daftar, ketik pencarian, scroll, buka chat, kirim pesan
+# simpan Flame Chart ke screenshots/before-profile.png / after-profile.png
+```
+
 ## 2. Baseline (pola Minggu 10)
 
 | Metrik | Cara mengukur | Baseline |

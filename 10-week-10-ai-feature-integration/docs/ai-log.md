@@ -23,7 +23,46 @@ Output: struktur file, kontrak repository, contoh implementasi HTTP,
 Konteks yang ditempel: `Failure`, `AskAi` yang sudah ada, dan `pubspec.yaml`
 (tanpa secret).
 
-## 2. Ringkasan output awal AI
+## 2. Prompt runtime fitur (system + user)
+
+System prompt yang dikirim pada setiap request (konstanta
+`GeminiAiRepository.systemPrompt`):
+
+```text
+Kamu asisten kampus yang ramah. Jawab dalam Bahasa Indonesia, maksimal 2 kalimat
+singkat. Jangan meminta atau mengulang data pribadi pengguna.
+```
+
+User prompt: pertanyaan pengguna yang sudah di-trim. Contoh:
+
+```text
+Apa tips belajar efektif?
+```
+
+Parameter lain: `temperature: 0.4`, `maxOutputTokens: 256`. Prompt tidak
+mengandung NIK, alamat, nomor HP, token, atau API key.
+
+Output awal yang diharapkan dari API (bentuk mentah
+`candidates[0].content.parts[*].text`, diparse dan digabung menjadi satu
+jawaban):
+
+```json
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {"text": "Gunakan teknik Pomodoro: 25 menit fokus, lalu 5 menit istirahat."}
+        ]
+      }
+    }
+  ]
+}
+```
+
+Output awal **kode** dari AI untuk fitur ini diringkas pada §3.
+
+## 3. Ringkasan output awal AI
 
 1. `AiRepository` + `GeminiAiRepository` dengan `http.post`.
 2. Endpoint `.../models/gemini-pro:generateContent?key=API_KEY`.
@@ -32,7 +71,7 @@ Konteks yang ditempel: `Failure`, `AskAi` yang sudah ada, dan `pubspec.yaml`
 5. `ChatPage` dengan `FutureBuilder` dan `setState`.
 6. Saran menambahkan streaming `http.StreamedResponse`.
 
-## 3. Verifikasi (6 langkah)
+## 4. Verifikasi (6 langkah)
 
 | Langkah | Hasil |
 | --- | --- |
@@ -57,7 +96,7 @@ Catatan: kegagalan parsing tidak dapat dibuktikan lewat API sungguhan tanpa key,
 sehingga dibuktikan dengan test domain untuk respons kosong/error dan dengan
 pemeriksaan tipe pada `_extractText`. Fallback error diuji lewat fake repository.
 
-## 4. Tabel usulan vs keputusan
+## 5. Tabel usulan vs keputusan
 
 | Usulan AI | Keputusan | Alasan |
 | --- | --- | --- |
@@ -71,7 +110,7 @@ pemeriksaan tipe pada `_extractText`. Fallback error diuji lewat fake repository
 | `maxOutputTokens` 2048 | **Sederhanakan → 256** | Jawaban diminta maksimal 2 kalimat; menghemat biaya |
 | Retry otomatis 3x saat 429 | **Tolak** | Berisiko biaya berulang; retry manual oleh pengguna |
 
-## 5. Implementasi final
+## 6. Implementasi final
 
 - `lib/features/chat/domain/usecases/ask_ai.dart` — validasi + normalisasi error.
 - `lib/features/chat/data/repositories/gemini_ai_repository.dart` — HTTP, header
@@ -82,7 +121,7 @@ pemeriksaan tipe pada `_extractText`. Fallback error diuji lewat fake repository
 - `lib/features/chat/presentation/pages/chat_page.dart` — UI + indikator + banner.
 - `lib/pages/settings_page.dart` — atur/hapus key.
 
-## 6. Verifikasi akhir
+## 7. Verifikasi akhir
 
 ```text
 $ flutter analyze

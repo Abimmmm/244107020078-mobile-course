@@ -9,7 +9,7 @@ membuktikan kualitas lewat mesin.
 
 | Aspek | Status | Bukti |
 | --- | --- | --- |
-| Aplikasi berjalan | Ya | `flutter run` (Android/desktop), screenshot di `screenshots/` |
+| Aplikasi & UI | Siap dijalankan; UI terverifikasi | Render widget asli + 8 test; `flutter run` di perangkat/emulator |
 | Struktur feature-first | Ya | `lib/features/notes/{domain,data,presentation}` |
 | Dependency rule | Ya | `grep` sterilitas di `docs/review-checklist.md` |
 | `flutter analyze` | Bersih | `No issues found!` |
@@ -17,6 +17,12 @@ membuktikan kualitas lewat mesin.
 | `flutter test` | Hijau | 8 test lulus |
 | PR kecil + review | Ya (simulasi lokal) | `docs/review-checklist.md` §4 |
 | CI menolak PR kotor | Ya | `.github/workflows/ci.yml` |
+
+> Environment praktikum tidak menyediakan emulator Android maupun Visual Studio
+> C++ untuk desktop, sehingga `flutter run` tidak dieksekusi di sini. UI
+> diverifikasi lewat render widget asli (`tool/screenshot_tool.dart`) dan seluruh
+> test otomatis; aplikasi tetap dapat dijalankan di perangkat dengan
+> `flutter run`.
 
 ## Peta issue / PR
 
@@ -86,6 +92,14 @@ $ flutter test
 Screenshot UI dihasilkan dari widget asli aplikasi (bukan mockup) dengan
 `flutter test tool/screenshot_tool.dart`, karena environment tidak memiliki
 emulator Android maupun Visual Studio untuk desktop.
+
+## Screenshot
+
+| File | Isi |
+| --- | --- |
+| `screenshots/01-notes-empty.png` | Empty state saat belum ada catatan |
+| `screenshots/02-add-note-validation.png` | Validasi judul kosong di dialog |
+| `screenshots/03-notes-list.png` | Daftar catatan + status sinkronisasi |
 
 ## Dokumen
 

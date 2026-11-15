@@ -83,6 +83,8 @@ $ flutter test
 - `screenshots/02-chat-optimized.png` — daftar chat dengan `RepaintBoundary`.
 
 Screenshot dirender dari widget asli (`flutter test tool/screenshot_tool.dart`).
+Flame Chart before/after tidak tersedia karena tidak ada perangkat `--profile`;
+alasannya dijelaskan di `docs/performance-report.md` §1.1.
 
 ## Trade-off
 
