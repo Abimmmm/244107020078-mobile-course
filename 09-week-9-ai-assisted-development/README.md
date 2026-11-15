@@ -1,8 +1,8 @@
 # Minggu 9 — AI-Assisted Development / Vibe Coding
 
 Minggu 9 menambah **satu fitur kecil** ke project Minggu 8: pencarian judul catatan
-beserta empty state. AI dipakai untuk mengusulkan kode, lalu seluruh usulan
-diverifikasi, diuji, dipindahkan ke layer yang benar, dan didokumentasikan.
+beserta empty state. Setiap perubahan dibaca, diuji, dipindahkan ke layer yang
+benar, dan didokumentasikan sebelum diterima.
 
 ## Fitur yang ditambahkan
 
@@ -68,10 +68,10 @@ $ flutter test
 00:00 +17: All tests passed!
 ```
 
-## Dokumentasi AI
+## Dokumentasi proses
 
-- [`docs/ai-log.md`](docs/ai-log.md) — prompt, output awal AI, 6 langkah verifikasi,
-  halusinasi yang terbukti, refactor, dan tabel terima/tolak.
+- [`docs/ai-log.md`](docs/ai-log.md) — prompt, output awal, 6 langkah verifikasi,
+  temuan yang terbukti, refactor, dan tabel terima/tolak.
 - [`docs/bukti-test-merah.txt`](docs/bukti-test-merah.txt) — output test merah
   sebelum bug case-sensitive diperbaiki.
 
@@ -100,16 +100,16 @@ Flutter 3.47 · Dart 3.13 · Riverpod 3 · sqflite · Dio · shared_preferences
 
 ## Refleksi
 
-**Halusinasi AI yang ditemukan?**
-Filter awal memakai `title.contains(query)` tanpa normalisasi, padahal AI mengklaim
+**Temuan yang terbukti salah?**
+Filter awal memakai `title.contains(query)` tanpa normalisasi, padahal klaimnya
 "case-insensitive". Dibuktikan dengan test `mengabaikan huruf besar/kecil` yang gagal
 (`Expected length 2, actual 0`), lalu diperbaiki dengan `trim().toLowerCase()`.
 
 **Prompt mana yang paling membantu?**
 Prompt 5 slot dengan batas eksplisit "filter di domain, maks 80 baris". Batas ini
-membuat output AI langsung kecil dan tidak mencampur SQLite ke widget.
+membuat output awal langsung kecil dan tidak mencampur SQLite ke widget.
 
-**Refactor apa yang dilakukan pada kode AI?**
+**Refactor apa yang dilakukan setelah verifikasi?**
 Filter dipindahkan dari `build` widget ke use case `SearchNotes`, lalu UI hanya
 membaca `visibleNotesProvider`. Hasilnya filter dapat diuji tanpa `pumpWidget`.
 

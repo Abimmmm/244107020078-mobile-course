@@ -105,8 +105,8 @@ emulator Android maupun Visual Studio untuk desktop.
 
 - [`docs/review-checklist.md`](docs/review-checklist.md) — audit commit, alur branch/PR,
   review sejawat, checklist kesiapan.
-- [`docs/ai-review-vs-keputusan.md`](docs/ai-review-vs-keputusan.md) — prompt AI,
-  temuan AI, keputusan terima/tolak, dan bukti.
+- [`docs/ai-review-vs-keputusan.md`](docs/ai-review-vs-keputusan.md) — prompt,
+  temuan review, keputusan terima/tolak, dan bukti.
 
 ## Refleksi
 
@@ -121,8 +121,8 @@ Saat temuan menyentuh kebenaran (null/error path), keamanan data, pelanggaran ar
 atau tidak adanya bukti uji untuk perubahan perilaku. Saran gaya, penamaan, atau penyederhanaan
 kecil cukup sebagai komentar biasa karena formatter/CI yang menanganinya.
 
-**Bagian review AI yang ditolak atau disederhanakan?**
-AI mengusulkan validasi judul di widget dan use case terpisah untuk setiap operasi CRUD.
+**Bagian review awal yang ditolak atau disederhanakan?**
+Review awal mengusulkan validasi judul di widget dan use case terpisah untuk setiap operasi CRUD.
 Keduanya ditolak: validasi harus di domain agar dapat diuji tanpa widget, dan use case per CRUD
 satu baris hanya menambah boilerplate. Detail ada di `docs/ai-review-vs-keputusan.md`.
 

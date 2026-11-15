@@ -106,8 +106,8 @@ Model default `gemini-2.0-flash` dapat diganti lewat parameter `model` pada
 
 ## Dokumentasi
 
-- [`docs/ai-log.md`](docs/ai-log.md) — prompt, output awal AI, halusinasi yang
-  ditemukan, verifikasi, dan tabel terima/tolak.
+- [`docs/ai-log.md`](docs/ai-log.md) — prompt, output awal, temuan,
+  verifikasi, dan tabel terima/tolak.
 
 ## Refleksi
 
