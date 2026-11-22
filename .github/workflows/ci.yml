@@ -17,6 +17,8 @@ jobs:
           - 10-week-10-ai-feature-integration
           - 11-week-11-performance-optimization
           - 12-week-12-testing-quality-assurance
+          - 13-week-13-ci-cd-automation
+          - 14-week-14-deployment-monitoring
     defaults:
       run:
         working-directory: ${{ matrix.project }}
