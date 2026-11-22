@@ -1,0 +1,46 @@
+# Bukti Eksekusi Lokal — Minggu 13 (CI/CD)
+
+Environment : Windows 11, Flutter 3.47.2 (stable), Dart 3.13.2
+Tanggal     : 2026-11-22
+Version     : 1.1.0+13
+
+Perintah di bawah identik dengan step pada `.github/workflows/week13-ci.yml`.
+
+```text
+$ flutter pub get
+Got dependencies!
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 54 files (0 changed)
+
+$ flutter analyze --fatal-infos
+No issues found! (ran in 65.1s)
+
+$ flutter test --coverage
+00:23 +60: All tests passed!
+Coverage: 570/678 baris (84.07%)
+
+$ flutter build apk --release
+✓ Built build/app/outputs/flutter-apk/app-release.apk (50.5 MB)
+Durasi Gradle: 298.8 s
+
+$ flutter build appbundle --release
+✓ Built build/app/outputs/bundle/release/app-release.aab (49.5 MB)
+Durasi Gradle: 18.2 s (incremental)
+```
+
+## Artefak
+
+| File | Ukuran | SHA-256 |
+| --- | --- | --- |
+| `app-release.apk` | 50,5 MB | `80EB80D077A8B9B933AF617B20D6589D65C801032E0288FAAC9D4121AB4468F8` |
+| `app-release.aab` | 49,5 MB | `13C884E05185E8883E752FF3C3C6353E4F4263DD2218C889DDB9592143674351` |
+
+## Catatan
+
+- Workflow GitHub Actions **belum dieksekusi dari remote** pada environment ini
+  (tidak ada push/kredensial). Perintah di atas dijalankan lokal dengan urutan
+  yang sama seperti workflow, sehingga jalur build tervalidasi.
+- Build release memakai **debug signing** karena `android/key.properties`
+  produksi tidak disertakan. Ini bukan artefak siap unggah ke Play Store.
+- Log mentah build: `docs/build-apk-log.txt`, `docs/build-aab-log.txt`.
