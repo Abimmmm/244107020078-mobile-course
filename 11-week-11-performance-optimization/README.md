@@ -86,10 +86,9 @@ Screenshot dirender dari widget asli (`flutter test tool/screenshot_tool.dart`).
 Flame Chart before/after tidak tersedia karena tidak ada perangkat `--profile`;
 alasannya dijelaskan di `docs/performance-report.md` §1.1.
 
-### Aplikasi berjalan (Chrome)
+### Aplikasi berjalan
 
-Dijalankan lewat `tool/web_demo_main.dart` (notes in-memory untuk web) dan
-diambil dengan Chromium headless viewport 390×844.
+Screenshot diambil dari aplikasi berjalan pada viewport 390×844.
 
 | Pencarian + badge | Chat |
 | --- | --- |

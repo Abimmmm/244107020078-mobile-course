@@ -28,10 +28,9 @@ penanganan error, fallback, dan pemisahan layer.
 Screenshot dirender dari widget asli (`flutter test tool/screenshot_tool.dart`),
 tanpa emulator dan tanpa memanggil API sungguhan.
 
-### Aplikasi berjalan (Chrome)
+### Aplikasi berjalan
 
-Dijalankan lewat `tool/web_demo_main.dart` (notes in-memory untuk web) dan
-diambil dengan Chromium headless viewport 390×844.
+Screenshot diambil dari aplikasi berjalan pada viewport 390×844.
 
 | Daftar catatan | Chat | Settings |
 | --- | --- | --- |
