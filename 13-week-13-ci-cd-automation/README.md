@@ -90,6 +90,15 @@ build/app/outputs/bundle/release/app-release.aab
 UI tidak berubah pada Minggu 13; screenshot berasal dari widget asli
 (`flutter test tool/screenshot_tool.dart`).
 
+### Aplikasi berjalan (Chrome)
+
+Dijalankan lewat `tool/web_demo_main.dart` (notes in-memory untuk web) dan
+diambil dengan Chromium headless viewport 390×844.
+
+| Daftar catatan | Chat | Settings |
+| --- | --- | --- |
+| <img src="screenshots/run-01-notes.png" width="240"> | <img src="screenshots/run-04-chat.png" width="240"> | <img src="screenshots/run-05-settings.png" width="240"> |
+
 ## Refleksi
 
 **Masalah apa yang ditemukan otomatis sebelum merge?**

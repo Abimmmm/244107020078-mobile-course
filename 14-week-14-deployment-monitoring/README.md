@@ -30,6 +30,15 @@ Minggu 14 menambahkan **monitoring lokal + alur rilis beta** ke Campus Notes.
 
 Screenshot dirender dari widget asli (`flutter test tool/screenshot_tool.dart`).
 
+### Aplikasi berjalan (Chrome)
+
+Dijalankan lewat `tool/web_demo_main.dart` (notes in-memory untuk web) dan
+diambil dengan Chromium headless viewport 390×844.
+
+| Daftar catatan | Chat | Diagnostik |
+| --- | --- | --- |
+| <img src="screenshots/run-01-notes.png" width="240"> | <img src="screenshots/run-04-chat.png" width="240"> | <img src="screenshots/run-06-diagnostics.png" width="240"> |
+
 ## Arsitektur monitoring
 
 ```text

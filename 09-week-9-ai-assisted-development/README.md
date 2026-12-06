@@ -84,6 +84,15 @@ $ flutter test
 Screenshot dirender dari widget asli dengan `flutter test tool/screenshot_tool.dart`
 (tanpa emulator).
 
+### Aplikasi berjalan (Chrome)
+
+Dijalankan lewat `tool/web_demo_main.dart` (notes in-memory untuk web) dan
+diambil dengan Chromium headless viewport 390×844.
+
+| Daftar catatan | Pencarian "belanja" | Settings |
+| --- | --- | --- |
+| <img src="screenshots/run-01-notes.png" width="240"> | <img src="screenshots/run-03-search.png" width="240"> | <img src="screenshots/run-05-settings.png" width="240"> |
+
 ## Cara menjalankan
 
 ```bash
