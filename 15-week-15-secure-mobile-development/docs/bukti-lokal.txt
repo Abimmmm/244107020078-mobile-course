@@ -1,0 +1,38 @@
+# Bukti Eksekusi Lokal — Minggu 14
+
+Environment : Windows 11, Flutter 3.47.2 (stable), Dart 3.13.2
+Tanggal     : 2026-11-22
+Version     : 1.2.0+14
+
+```text
+$ flutter analyze --fatal-infos
+No issues found!
+
+$ flutter test
+00:21 +70: All tests passed!
+
+$ flutter build appbundle --release
+✓ Built build/app/outputs/bundle/release/app-release.aab (49.6 MB)
+Durasi Gradle: 170.5 s
+
+$ jarsigner -verify -verbose -certs app-release.aab
+X.509, CN=Campus Notes Test, OU=Mobile, O=Polinema, L=Malang, ST=Jawa Timur, C=ID
+```
+
+## Signing test
+
+- Keystore dummy dibuat hanya untuk memverifikasi cabang signing di
+  `android/app/build.gradle.kts` (bukan keystore produksi).
+- AAB hasil build terbukti membawa sertifikat X.509 dari keystore tersebut.
+- `android/key.properties` dan `android/app/upload-keystore.jks` **dihapus**
+  setelah verifikasi dan tidak masuk Git (lihat `.gitignore`).
+- Build tanpa `key.properties` kembali memakai debug signing, sehingga tidak
+  boleh diunggah ke Play Store.
+
+## Catatan
+
+- Workflow `week14-release.yml` belum dieksekusi di GitHub (tidak ada push/
+  kredensial remote). Build dan signing diverifikasi lokal.
+- Log mentah: `docs/build-aab-log.txt`.
+- Modul resmi Minggu 14 di situs codelab masih “Coming Soon”; implementasi
+  mengacu deskripsi index (deployment beta, release, monitoring, crash).
