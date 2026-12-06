@@ -4,6 +4,16 @@ Repository portfolio praktikum Pemrograman Mobile. Project berlanjut dari
 Minggu 5–7 (`week5_offline_notes` + refactor Clean Architecture) dan menjadi
 aplikasi **Campus Notes** pada Minggu 8–15.
 
+## Tampilan aplikasi berjalan
+
+Diambil dari aplikasi yang benar-benar berjalan di Chrome (viewport 390×844):
+
+| Notes | Chat | Diagnostik |
+| --- | --- | --- |
+| <img src="15-week-15-secure-mobile-development/screenshots/run-01-notes.png" width="220" alt="Daftar catatan"> | <img src="15-week-15-secure-mobile-development/screenshots/run-04-chat.png" width="220" alt="Chat"> | <img src="15-week-15-secure-mobile-development/screenshots/run-05-diagnostics.png" width="220" alt="Diagnostik"> |
+
+Detail dan screenshot lain: [README Minggu 15](15-week-15-secure-mobile-development/README.md#screenshot-aplikasi-berjalan).
+
 ## Peta minggu
 
 | Minggu | Folder | Fokus | Test |
@@ -18,7 +28,7 @@ aplikasi **Campus Notes** pada Minggu 8–15.
 | 12 | [`12-week-12-testing-quality-assurance/`](12-week-12-testing-quality-assurance/README.md) | Unit, widget, integration test, coverage 84,07% | 60 |
 | 13 | [`13-week-13-ci-cd-automation/`](13-week-13-ci-cd-automation/README.md) | CI/CD, build APK/AAB, artefak, secrets | 60 |
 | 14 | [`14-week-14-deployment-monitoring/`](14-week-14-deployment-monitoring/README.md) | Beta release, monitoring, crash log, diagnostik | 70 |
-| 15 | [`15-week-15-secure-mobile-development/`](15-week-15-secure-mobile-development/README.md) | Threat model, redaksi log, hardening Android, obfuscation | 81 |
+| 15 | [`15-week-15-secure-mobile-development/`](15-week-15-secure-mobile-development/README.md) | Threat model, redaksi log, hardening Android, obfuscation | 83 |
 | 16 | – | Final Project Expo — **Coming Soon** (belum dikerjakan) | – |
 
 ## Status
@@ -27,7 +37,7 @@ aplikasi **Campus Notes** pada Minggu 8–15.
 | --- | --- |
 | `flutter analyze --fatal-infos` (8 project) | No issues found |
 | `dart format --set-exit-if-changed .` | 0 changed |
-| `flutter test` | 8 + 17 + 27 + 33 + 60 + 60 + 70 + 81 = **356 test lulus** |
+| `flutter test` | 8 + 17 + 27 + 33 + 60 + 60 + 70 + 83 = **358 test lulus** |
 | Coverage Minggu 12 | 570/678 baris (84,07%) |
 | Build Minggu 13 | APK 50,5 MB, AAB 49,5 MB |
 | Build Minggu 14 | AAB 49,6 MB, signing diuji dengan keystore dummy |

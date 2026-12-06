@@ -9,7 +9,7 @@ $ flutter analyze --fatal-infos
 No issues found! (ran in 4.4s)
 
 $ flutter test
-00:17 +81: All tests passed!
+00:17 +83: All tests passed!
 ```
 
 Test keamanan yang ditambahkan:
@@ -73,3 +73,20 @@ Log mentah: `docs/build-secure-aab-log.txt`.
   `adb run-as` tidak dijalankan; tidak ada screenshot palsu untuk itu.
 - MobSF/audit pihak ketiga tidak dijalankan.
 - Pinning dan enkripsi SQLite tidak diterapkan (lihat `risk-register.md`).
+
+## 7. Demo web berjalan
+
+```text
+$ flutter build web --release --dart-define=WEB_DEMO=true
+√ Built build\web
+
+$ python -m http.server 8081 --directory build/web
+# screenshot via Chromium headless (Playwright), viewport 390×844
+```
+
+Catatan ditambahkan lewat UI; tab Chat/Settings/Diagnostik dibuka. Screenshot:
+`run-01-notes.png`, `run-02-add-note.png`, `run-03-settings.png`,
+`run-04-chat.png`, `run-05-diagnostics.png`.
+
+Web demo memakai `InMemoryNoteRepository` (sqflite tidak ada di browser) hanya
+saat `WEB_DEMO=true`; Android tetap memakai SQLite.
