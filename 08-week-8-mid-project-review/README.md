@@ -101,6 +101,15 @@ emulator Android maupun Visual Studio untuk desktop.
 | `screenshots/02-add-note-validation.png` | Validasi judul kosong di dialog |
 | `screenshots/03-notes-list.png` | Daftar catatan + status sinkronisasi |
 
+### Aplikasi berjalan (Chrome)
+
+Dijalankan lewat `tool/web_demo_main.dart` (notes in-memory untuk web) dan
+diambil dengan Chromium headless viewport 390×844.
+
+| Daftar catatan | Tambah catatan | Settings |
+| --- | --- | --- |
+| <img src="screenshots/run-01-notes.png" width="240"> | <img src="screenshots/run-02-add-note.png" width="240"> | <img src="screenshots/run-05-settings.png" width="240"> |
+
 ## Dokumen
 
 - [`docs/review-checklist.md`](docs/review-checklist.md) — audit commit, alur branch/PR,

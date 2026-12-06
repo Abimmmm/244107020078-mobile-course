@@ -28,6 +28,15 @@ penanganan error, fallback, dan pemisahan layer.
 Screenshot dirender dari widget asli (`flutter test tool/screenshot_tool.dart`),
 tanpa emulator dan tanpa memanggil API sungguhan.
 
+### Aplikasi berjalan (Chrome)
+
+Dijalankan lewat `tool/web_demo_main.dart` (notes in-memory untuk web) dan
+diambil dengan Chromium headless viewport 390×844.
+
+| Daftar catatan | Chat | Settings |
+| --- | --- | --- |
+| <img src="screenshots/run-01-notes.png" width="240"> | <img src="screenshots/run-04-chat.png" width="240"> | <img src="screenshots/run-05-settings.png" width="240"> |
+
 ## Arsitektur
 
 ```text

@@ -4,15 +4,8 @@ Repository portfolio praktikum Pemrograman Mobile. Project berlanjut dari
 Minggu 5–7 (`week5_offline_notes` + refactor Clean Architecture) dan menjadi
 aplikasi **Campus Notes** pada Minggu 8–15.
 
-## Tampilan aplikasi berjalan
-
-Diambil dari aplikasi yang benar-benar berjalan di Chrome (viewport 390×844):
-
-| Notes | Chat | Diagnostik |
-| --- | --- | --- |
-| <img src="15-week-15-secure-mobile-development/screenshots/run-01-notes.png" width="220" alt="Daftar catatan"> | <img src="15-week-15-secure-mobile-development/screenshots/run-04-chat.png" width="220" alt="Chat"> | <img src="15-week-15-secure-mobile-development/screenshots/run-05-diagnostics.png" width="220" alt="Diagnostik"> |
-
-Detail dan screenshot lain: [README Minggu 15](15-week-15-secure-mobile-development/README.md#screenshot-aplikasi-berjalan).
+Screenshot aplikasi berjalan disimpan di README masing-masing minggu
+(8–15), bukan digabung di halaman ini.
 
 ## Peta minggu
 
