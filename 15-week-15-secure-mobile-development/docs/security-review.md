@@ -126,7 +126,7 @@ AI menuduh API key tersimpan di SharedPreferences — kode sudah memakai
 
 ```text
 flutter analyze --fatal-infos          : No issues found!
-flutter test                           : 81 tests passed
+flutter test                           : 83 tests passed
 flutter build appbundle --obfuscate    : 46,7 MB + 3 file simbol
 secret scan (lib + android/app/src)    : tidak ada pola secret
 ```

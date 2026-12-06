@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failures.dart';
 import '../../../../data/local/db.dart';
+import '../../data/repositories/in_memory_note_repository.dart';
 import '../../data/repositories/note_repository_impl.dart';
 import '../../domain/entities/note.dart';
 import '../../domain/repositories/note_repository.dart';
@@ -11,6 +13,12 @@ import '../../domain/usecases/search_notes.dart';
 
 /// Data layer: pembuka database disuntikkan agar mudah diganti fake saat test.
 final noteRepositoryProvider = Provider<NoteRepository>((ref) {
+  // shortcut: web demo memakai memori karena sqflite tidak jalan di browser,
+  // upgrade ke sqflite_common_ffi_web bila web perlu persistensi nyata.
+  if (kIsWeb && const bool.fromEnvironment('WEB_DEMO')) {
+    return InMemoryNoteRepository();
+  }
+
   return NoteRepositoryImpl(openNotesDb);
 });
 

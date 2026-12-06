@@ -23,8 +23,35 @@ hardening build/jaringan, serta risk register.
 | 6 | Secret scan CI + `.gitignore` keystore | workflow + scan lokal |
 | 7 | Secure storage API key (sudah ada sejak Minggu 10, diverifikasi ulang) | `SecureApiKeyStore` + review |
 
-Screenshot: `screenshots/01-settings-secure-key.png`,
+Bukti redaksi (render widget): `screenshots/01-settings-secure-key.png`,
 `screenshots/02-redacted-crash-log.png` (nilai key sudah diredaksi/dihidden).
+
+## Screenshot aplikasi berjalan
+
+Aplikasi dijalankan di Chrome (headless Chromium via Playwright, viewport
+390×844) dari build web. Catatan ditambahkan **lewat UI**, lalu tab Chat,
+Settings, dan Diagnostik dibuka; screenshot diambil dari aplikasi yang benar-benar
+berjalan, bukan mockup.
+
+```bash
+flutter build web --release --dart-define=WEB_DEMO=true
+python -m http.server 8081 --directory build/web
+# buka http://127.0.0.1:8081/ lalu ambil screenshot (Playwright)
+```
+
+| Daftar catatan | Tambah catatan |
+| --- | --- |
+| <img src="screenshots/run-01-notes.png" width="300" alt="Daftar catatan"> | <img src="screenshots/run-02-add-note.png" width="300" alt="Dialog tambah catatan"> |
+
+| Chat | Settings & Diagnostik |
+| --- | --- |
+| <img src="screenshots/run-04-chat.png" width="300" alt="Chat"> | <img src="screenshots/run-03-settings.png" width="300" alt="Settings"> |
+
+<img src="screenshots/run-05-diagnostics.png" width="300" alt="Diagnostik">
+
+Catatan: build web demo memakai `InMemoryNoteRepository` karena `sqflite` tidak
+tersedia di browser (hanya aktif dengan `WEB_DEMO=true`); build Android tetap
+memakai SQLite. Ini bukan bukti uji perangkat fisik.
 
 ## Dokumen wajib
 
@@ -44,7 +71,7 @@ $ flutter analyze --fatal-infos
 No issues found!
 
 $ flutter test
-00:17 +81: All tests passed!
+00:17 +83: All tests passed!
 
 $ flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
 ✓ Built app-release.aab (46.7 MB), 3 file simbol
@@ -80,6 +107,9 @@ dart format --set-exit-if-changed .
 flutter analyze --fatal-infos
 flutter test
 flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+
+# demo web (in-memory notes, tanpa SQLite)
+flutter run -d chrome --dart-define=WEB_DEMO=true
 ```
 
 Untuk uji dinamis di perangkat sendiri (tidak dijalankan di environment ini):
@@ -93,6 +123,8 @@ adb shell run-as com.example.week5_offline_notes cat shared_prefs/FlutterSharedP
 
 - Tidak ada emulator/perangkat, sehingga uji `run-as`, backup, dan storage
   dinamis tidak dilakukan; tidak ada bukti yang dibuat-buat.
+- Screenshot aplikasi berjalan berasal dari build web di Chrome; catatan pada
+  demo web disimpan in-memory (bukan SQLite), sehingga bukan bukti uji Android.
 - MobSF/audit independen belum dijalankan.
 - Build release lokal memakai debug signing dan tidak siap distribusi.
 - Pinning & enkripsi database diputuskan sebagai risiko sisa (terdokumentasi).
