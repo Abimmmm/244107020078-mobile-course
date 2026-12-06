@@ -2,7 +2,7 @@
 
 Repository portfolio praktikum Pemrograman Mobile. Project berlanjut dari
 Minggu 5–7 (`week5_offline_notes` + refactor Clean Architecture) dan menjadi
-aplikasi **Campus Notes** pada Minggu 8–14.
+aplikasi **Campus Notes** pada Minggu 8–15.
 
 ## Peta minggu
 
@@ -18,18 +18,21 @@ aplikasi **Campus Notes** pada Minggu 8–14.
 | 12 | [`12-week-12-testing-quality-assurance/`](12-week-12-testing-quality-assurance/README.md) | Unit, widget, integration test, coverage 84,07% | 60 |
 | 13 | [`13-week-13-ci-cd-automation/`](13-week-13-ci-cd-automation/README.md) | CI/CD, build APK/AAB, artefak, secrets | 60 |
 | 14 | [`14-week-14-deployment-monitoring/`](14-week-14-deployment-monitoring/README.md) | Beta release, monitoring, crash log, diagnostik | 70 |
+| 15 | [`15-week-15-secure-mobile-development/`](15-week-15-secure-mobile-development/README.md) | Threat model, redaksi log, hardening Android, obfuscation | 81 |
+| 16 | – | Final Project Expo — **Coming Soon** (belum dikerjakan) | – |
 
 ## Status
 
 | Pemeriksaan | Hasil |
 | --- | --- |
-| `flutter analyze --fatal-infos` (7 project) | No issues found |
+| `flutter analyze --fatal-infos` (8 project) | No issues found |
 | `dart format --set-exit-if-changed .` | 0 changed |
-| `flutter test` | 8 + 17 + 27 + 33 + 60 + 60 + 70 = **275 test lulus** |
+| `flutter test` | 8 + 17 + 27 + 33 + 60 + 60 + 70 + 81 = **356 test lulus** |
 | Coverage Minggu 12 | 570/678 baris (84,07%) |
 | Build Minggu 13 | APK 50,5 MB, AAB 49,5 MB |
 | Build Minggu 14 | AAB 49,6 MB, signing diuji dengan keystore dummy |
-| CI | matrix 7 project + workflow rilis Minggu 13/14 |
+| Build Minggu 15 | AAB ter-obfuscate 46,7 MB + 3 file simbol |
+| CI | matrix 8 project + workflow rilis/keamanan Minggu 13–15 |
 
 ## Stack
 
@@ -55,19 +58,23 @@ Test tidak membutuhkan API key karena memakai fake repository.
 - `.github/workflows/week13-ci.yml` — build APK + AAB, upload artefak (retensi 7 hari).
 - `.github/workflows/week14-release.yml` — tag `v*`: test, build AAB beta
   bertanda tangan bila secrets tersedia, upload artefak, GitHub Release.
+- `.github/workflows/week15-security-build.yml` — build AAB ter-obfuscate +
+  simbol, secret scan, artefak retensi 14/30 hari.
 - Keystore/secret tidak pernah masuk repository; build tanpa secret memakai
   debug signing dan tidak siap dirilis.
 
 Artefak lokal Minggu 13: APK 50,5 MB + AAB 49,5 MB. Minggu 14: AAB 49,6 MB
-dengan signing dummy yang sudah dihapus setelah verifikasi.
+dengan signing dummy yang sudah dihapus setelah verifikasi. Minggu 15: AAB
+ter-obfuscate 46,7 MB + 3 file simbol.
 
-## Struktur tiap folder Minggu 8–14
+## Struktur tiap folder Minggu 8–15
 
 ```text
 <minggu>/
 ├── lib/            # aplikasi (kumulatif dari minggu sebelumnya)
 ├── test/           # unit + widget test
-├── docs/           # review, AI log, performance, test plan, CI/CD, deployment
+├── docs/           # review, AI log, performance, test plan, CI/CD, deployment,
+│                   # threat model, security review, risk register
 ├── screenshots/    # UI asli hasil render widget
 ├── tool/           # generator screenshot (dev tool)
 ├── README.md
@@ -76,7 +83,7 @@ dengan signing dummy yang sudah dihapus setelah verifikasi.
 
 ## Catatan struktur
 
-Setiap folder Minggu 8–14 adalah **salinan project utuh** agar dapat dibuka dan
+Setiap folder Minggu 8–15 adalah **salinan project utuh** agar dapat dibuka dan
 dijalankan mandiri. Konsekuensinya diff Git antar minggu besar (scaffolding
 platform ikut tersalin), sedangkan perubahan logis tiap minggu jauh lebih kecil.
 Yang dijaga adalah satu tujuan per commit, pesan konvensional, dan dokumentasi
@@ -91,12 +98,12 @@ disertakan beserta perintahnya tanpa diklaim sudah dijalankan. Profiling
 DevTools diganti metrik test yang deterministik pada Minggu 11 (dijelaskan di
 `docs/performance-report.md`).
 
-Build Android Minggu 13–14 dijalankan lokal dan berhasil. Workflow GitHub
+Build Android Minggu 13–15 dijalankan lokal dan berhasil. Workflow GitHub
 Actions tidak dieksekusi dari remote karena environment tidak melakukan push;
-bukti lokal dan perintahnya disertakan di tiap README. **Modul resmi Minggu 14
-masih “Coming Soon”** di situs codelab; implementasi mengikuti deskripsi index
-(deployment beta, release management, monitoring, analisis crash) dan status ini
-dicatat di README Minggu 14.
+bukti lokal dan perintahnya disertakan di tiap README. **Modul resmi Minggu 16
+masih “Coming Soon”**, jadi belum dikerjakan sampai materinya terbit (sesuai
+arahan). Minggu 14 juga masih berstatus Coming Soon di situs; implementasinya
+mengikuti deskripsi index dan dicatat di README Minggu 14.
 
 ## Alur Git
 
@@ -104,7 +111,7 @@ dicatat di README Minggu 14.
 main      -> selalu rilis
 develop   -> integrasi mingguan
 feat/*    -> pekerjaan fitur (validasi, pencarian, AI, performa, testing,
-             CI/CD, deployment/monitoring)
+             CI/CD, deployment/monitoring, security hardening)
 ```
 
 Commit memakai Conventional Commits. PR Minggu 8 disimulasikan secara lokal
