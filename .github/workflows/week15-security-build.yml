@@ -1,0 +1,55 @@
+name: Security Build (Week 15)
+
+on:
+  push:
+    branches: [develop, main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 15-week-15-secure-mobile-development
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze --fatal-infos
+      - run: flutter test
+      - name: Secret scan
+        run: |
+          if grep -RInE "AIza[0-9A-Za-z_-]{10,}|BEGIN (RSA |EC )?PRIVATE KEY" \
+            lib android/app/src; then
+            echo "::error::Pola secret ditemukan di source"
+            exit 1
+          fi
+      - name: Build AAB ter-obfuscate
+        run: |
+          flutter build appbundle --release \
+            --obfuscate \
+            --split-debug-info=build/symbols
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week15-secure-aab
+          path: 15-week-15-secure-mobile-development/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week15-symbols
+          path: 15-week-15-secure-mobile-development/build/symbols
+          if-no-files-found: error
+          retention-days: 30

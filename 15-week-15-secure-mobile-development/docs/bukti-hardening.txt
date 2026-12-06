@@ -1,0 +1,75 @@
+# Bukti Hardening — Minggu 15
+
+Environment: Windows 11, Flutter 3.47.2 (stable), Dart 3.13.2
+
+## 1. Pemeriksaan mesin
+
+```text
+$ flutter analyze --fatal-infos
+No issues found! (ran in 4.4s)
+
+$ flutter test
+00:17 +81: All tests passed!
+```
+
+Test keamanan yang ditambahkan:
+
+- `test/redaction_test.dart` — 5 kasus (API key, Bearer, assignment, teks biasa, stack).
+- `test/api_client_test.dart` — logging nonaktif; body/header tidak dicetak.
+- `test/security_config_test.dart` — manifest, network config, scan pola secret di `lib/`.
+- `test/monitoring_service_test.dart` — API key diredaksi sebelum disimpan.
+
+## 2. Secret scan lokal
+
+```text
+Pola: AIza[0-9A-Za-z_-]{10,} | BEGIN (RSA |EC )?PRIVATE KEY
+Cakupan: lib/, android/app/src/
+Hasil: tidak ada pola secret ditemukan.
+```
+
+## 3. Konfigurasi Android
+
+```text
+android/app/src/main/AndroidManifest.xml:
+  <uses-permission android:name="android.permission.INTERNET" />
+  android:allowBackup="false"
+  android:usesCleartextTraffic="false"
+  android:networkSecurityConfig="@xml/network_security_config"
+
+android/app/src/main/res/xml/network_security_config.xml:
+  cleartextTrafficPermitted="false"
+  trust-anchors: certificates src="system"
+```
+
+## 4. Build release ter-obfuscate
+
+```text
+$ flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+✓ Built build/app/outputs/bundle/release/app-release.aab (46.7MB)
+Durasi Gradle: 505.0 s
+
+Simbol:
+- app.android-arm.symbols    2.307,8 KB
+- app.android-arm64.symbols  2.713,7 KB
+- app.android-x64.symbols    2.714,1 KB
+```
+
+Artefak build masih memakai debug signing (tanpa `key.properties` produksi) dan
+**tidak siap diunggah ke Play Store**. Simbol disimpan untuk membaca stack trace
+produksi; jangan dihapus saat merilis.
+
+Log mentah: `docs/build-secure-aab-log.txt`.
+
+## 5. Screenshot (tanpa rahasia)
+
+| File | Isi | Catatan |
+| --- | --- | --- |
+| `screenshots/01-settings-secure-key.png` | Status API key tersimpan | Nilai key tidak ditampilkan |
+| `screenshots/02-redacted-crash-log.png` | Log crash dengan `[REDACTED_API_KEY]` | Bukti redaksi |
+
+## 6. Keterbatasan
+
+- Tidak ada perangkat/emulator sehingga uji dinamis storage/backup dengan
+  `adb run-as` tidak dijalankan; tidak ada screenshot palsu untuk itu.
+- MobSF/audit pihak ketiga tidak dijalankan.
+- Pinning dan enkripsi SQLite tidak diterapkan (lihat `risk-register.md`).
